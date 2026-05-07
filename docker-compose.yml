@@ -1,0 +1,17 @@
+services:
+  oracle-xe:
+    image: gvenzl/oracle-xe:21-slim
+    container_name: telco-oracle-xe
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_PASSWORD: 1234
+      APP_USER: gamze
+      APP_USER_PASSWORD: 1234
+    shm_size: "1g"
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+      - ./docker/init:/container-entrypoint-initdb.d
+
+volumes:
+  oracle-data:
